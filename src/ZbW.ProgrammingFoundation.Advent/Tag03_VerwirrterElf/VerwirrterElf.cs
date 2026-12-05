@@ -21,28 +21,37 @@ public static class VerwirrterElf
   {
     const int ElfCount = 4;
 
+    bool isNaughty = false;
+
     // Pips wollte hier den Preis pro Guetzli speichern, aber der Compiler hat gemeckert.
     // Deshalb hat er die Zeile auskommentiert und rechnet mit 0 weiter.
-    // decimal pricePerCookie = 0.40;
-    decimal pricePerCookie = 0;
+    decimal pricePerCookie = 0.40m;
+    //decimal pricePerCookie = 0;
 
     Console.Write("Wie viele Guetzli sind in der Dose? ");
-    int cookies = int.Parse(Console.ReadLine());
+    if (!int.TryParse(Console.ReadLine(), out int cookies) || cookies <= 0) {
+      Console.Write("You must provide a higher amount of Guetzli than 0!");
+      return;
+    }
 
-    double cookiesPerElf = cookies / ElfCount;
+    Console.Write("Was there a naughty elf (yes/no - default)?");
+    if (Console.ReadLine() == "yes") {
+      isNaughty = true;
+    }
+
+    double cookiesPerElf = (double) cookies / ElfCount;
     decimal totalPrice = cookies * pricePerCookie;
 
     Console.WriteLine($"Jeder Elf bekommt {cookiesPerElf:F2} Guetzli.");
     Console.WriteLine($"Die Dose ist {totalPrice:F2} CHF wert.");
 
-    bool isNaughty = false;
-    if (isNaughty = true)
+    if (isNaughty)
     {
-      Console.WriteLine("Rute statt Guetzli!");
+      Console.WriteLine("At least one Elf will receive a Rute instead of Guetzli!");
     }
     else
     {
-      Console.WriteLine("Brav gewesen, guten Appetit!");
+      Console.WriteLine("Brav gewesen, allen einen guten Appetit!");
     }
   }
 }
