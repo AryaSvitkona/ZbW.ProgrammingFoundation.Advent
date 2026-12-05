@@ -17,6 +17,7 @@ public static class WichtelGeschenk
   public const decimal MaxPriceChild = 30m;
   public const decimal MaxPriceOthers = 50m;
   public const int ChildAgeLimit = 12;
+  public const int MaxAge = 120;
 
   /// <summary>
   ///   Prüft, ob ein Geschenk für ein bestimmtes Alter erlaubt ist.
@@ -27,14 +28,23 @@ public static class WichtelGeschenk
   public static string CheckGift(int age, decimal price)
   {
     // TODO 1: Guard Clause – ungültiges Alter (unter 0 oder über 120) → "Ungültig"
+    if (age < 0 || age > MaxAge) {
+      return "Invalid age";
+    }
 
     // TODO 2: Guard Clause – negativer Preis → "Ungültig"
+    if (price < 0) {
+      return "Invalid price";
+    }
 
     // TODO 3: Limite bestimmen: unter ChildAgeLimit → MaxPriceChild, sonst MaxPriceOthers
+    decimal maxPrice = age < ChildAgeLimit ? MaxPriceChild : MaxPriceOthers;
 
     // TODO 4: price <= Limite → "OK", sonst "Zu teuer"
-
-    throw new NotImplementedException("TODO: CheckGift implementieren");
+    if (price > maxPrice) {
+      return "Zu teuer";
+    }
+    return "OK";
   }
 
   /// <summary>
@@ -53,5 +63,16 @@ public static class WichtelGeschenk
     Console.WriteLine($"Alter 10, -5 CHF: {CheckGift(10, -5m)}");
 
     // TODO 5 (Bonus): Alter und Preis von der Konsole einlesen (TryParse) und prüfen.
+    Console.WriteLine("=== Submit the age? ===\n");
+    if (!int.TryParse(Console.ReadLine(), out int age) || age <= 0) {
+      Console.WriteLine("Invalid input");
+    }
+
+    Console.WriteLine("=== Submit the price? ===\n");
+    if (!decimal.TryParse(Console.ReadLine(), out decimal price) || price <= 0 || price > MaxPriceChild) {
+      Console.WriteLine("Invalid input");
+    }
+
+    Console.WriteLine(CheckGift(age, price));
   }
 }
